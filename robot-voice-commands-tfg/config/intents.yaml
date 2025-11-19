@@ -1,0 +1,171 @@
+# Mapeo de intenciones de comandos - Robot Voice Commands TFG
+# Este archivo define cómo se interpretan las transcripciones en intenciones
+
+# Intención: MOVER HACIA ADELANTE
+MOVE_FORWARD:
+  confidence_threshold: 0.7
+  timeout_s: 5
+  max_duration_s: 30
+  parameters:
+    linear_velocity: 0.5  # m/s
+    angular_velocity: 0.0
+  keywords:
+    - avanzar
+    - adelante
+    - ir hacia adelante
+    - muévete adelante
+    - avanza
+    - seguir adelante
+  examples:
+    - "avanza un metro"
+    - "adelante"
+    - "muévete adelante"
+    - "ir hacia adelante"
+
+# Intención: MOVER HACIA ATRÁS
+MOVE_BACKWARD:
+  confidence_threshold: 0.7
+  timeout_s: 5
+  max_duration_s: 30
+  parameters:
+    linear_velocity: -0.3  # m/s (más lento que adelante por seguridad)
+    angular_velocity: 0.0
+  keywords:
+    - retroceder
+    - atrás
+    - hacia atrás
+    - muévete atrás
+    - vuelve
+    - recular
+  examples:
+    - "retrocede"
+    - "hacia atrás"
+    - "muévete hacia atrás"
+
+# Intención: GIRAR IZQUIERDA
+TURN_LEFT:
+  confidence_threshold: 0.7
+  timeout_s: 3
+  max_duration_s: 10
+  parameters:
+    linear_velocity: 0.0
+    angular_velocity: 0.8  # rad/s
+  keywords:
+    - gira a la izquierda
+    - izquierda
+    - gira izquierda
+    - vuelta izquierda
+    - girar izquierda
+  examples:
+    - "gira a la izquierda"
+    - "izquierda"
+    - "gira izquierda"
+    - "vuelta izquierda"
+
+# Intención: GIRAR DERECHA
+TURN_RIGHT:
+  confidence_threshold: 0.7
+  timeout_s: 3
+  max_duration_s: 10
+  parameters:
+    linear_velocity: 0.0
+    angular_velocity: -0.8  # rad/s
+  keywords:
+    - gira a la derecha
+    - derecha
+    - gira derecha
+    - vuelta derecha
+    - girar derecha
+  examples:
+    - "gira a la derecha"
+    - "derecha"
+    - "gira derecha"
+    - "vuelta derecha"
+
+# Intención: PARAR COMPLETAMENTE
+STOP:
+  confidence_threshold: 0.65
+  timeout_s: 1
+  max_duration_s: 1
+  parameters:
+    linear_velocity: 0.0
+    angular_velocity: 0.0
+    priority: high  # Puede interrumpir otros comandos
+  keywords:
+    - parar
+    - stop
+    - detente
+    - alto
+    - para
+    - detener
+  examples:
+    - "parar"
+    - "detente"
+    - "alto"
+    - "para"
+
+# Intención: AJUSTAR VELOCIDAD
+SET_SPEED:
+  confidence_threshold: 0.75
+  timeout_s: 2
+  max_duration_s: 5
+  parameters:
+    default_velocity: 0.3  # m/s
+  keywords:
+    - velocidad
+    - rápido
+    - lento
+    - más rápido
+    - más lento
+    - acelera
+    - desacelera
+  examples:
+    - "velocidad lenta"
+    - "velocidad rápida"
+    - "más rápido"
+    - "más lento"
+    - "acelera"
+    - "desacelera"
+  speed_mappings:
+    - pattern: "lent"  # Contiene "lent"
+      velocity: 0.2
+    - pattern: "rápid"  # Contiene "rápid"
+      velocity: 0.7
+    - pattern: "máxim"
+      velocity: 1.0
+
+# Intención: ORIENTACIÓN/POSICIÓN
+GET_ORIENTATION:
+  confidence_threshold: 0.7
+  timeout_s: 2
+  max_duration_s: 2
+  keywords:
+    - orientación
+    - dirección
+    - dónde estoy
+    - ¿hacia dónde voy?
+    - rotación
+  examples:
+    - "¿cuál es mi orientación?"
+    - "¿hacia dónde estoy mirando?"
+    - "dime la orientación"
+
+# Intención: COMANDO DESCONOCIDO (FALLBACK)
+UNKNOWN:
+  confidence_threshold: 0.0  # Acepta cualquier cosa que no sea reconocida
+  timeout_s: 0
+  max_duration_s: 0
+  parameters:
+    action: "request_clarification"
+  keywords: []
+
+# Configuración global de parsing
+global:
+  language: es
+  case_insensitive: true
+  remove_accents: true
+  fuzzy_match: true
+  fuzzy_threshold: 0.8  # Similitud para fuzzy matching
+  min_confidence_for_execution: 0.7
+  require_confirmation: false  # Cambiar a true para pedir confirmación
+  confirmation_timeout_s: 3

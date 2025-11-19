@@ -1,0 +1,88 @@
+# Git ignore for Robot Voice Commands TFG
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+
+# Data and models (large files)
+models/vosk-model-*
+models/ggml-*.bin
+*.zip
+*.tar.gz
+
+# ROS2
+build/
+devel/
+install/
+.colcon/
+.ros/
+
+# Audio files (keep only .wav in data/commands/)
+*.mp3
+*.m4a
+*.flac
+test_audio.wav
+
+# Credentials and secrets
+credentials.json
+*.key
+*.pem
+secrets.yaml
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Generated files
+*.db
+*.sqlite
+temp/
+tmp/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
